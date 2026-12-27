@@ -4,7 +4,15 @@
 
 **唯一示例是第三集。** [80 秒精剪](examples/series/episodes/E003/精剪.mp4) · [剧本](examples/series/episodes/E003/剧本.md) · [连续性](examples/series/episodes/E003/连续性.md) · [长版拆解](references/episode-03.md)
 
-![第三集分镜](examples/series/episodes/E003/分镜.jpg)
+[11 分 28 秒长版预览（音乐和操作声，无人声）](https://github.com/VictorSimon1/gpt-timeback-chronodesk/releases/download/v0.6.0/ChronoDesk-E003.mp4) · [长版源码和时码](examples/long) · [13 张关键帧](examples/long/frames)
+
+| 校园网页 | 研究任务 | 结尾 |
+|---|---|---|
+| ![校园](examples/long/frames/613.jpg) | ![进度](examples/long/frames/031.jpg) | ![结尾](examples/long/frames/682.jpg) |
+
+**可直接使用的素材**　[陈默](assets/voices/student/ref.wav) · [周老师](assets/voices/teacher/ref.wav) · [王老师](assets/voices/wang/ref.wav) · [原创配乐](assets/music/E003.flac) · [操作声轨](assets/E003-fx.m4a)
+
+三条参考声均为独立合成。续集从 [Agent 交接指令](HANDOFF.md) 开始，无需准备原视频。
 
 ## 跑通示例
 
@@ -59,7 +67,7 @@ python scripts/series.py render "$EP" --preview
 | examples/series/episodes/E003/ | 第三集精剪的可运行工程及连续性记录 |
 | scripts/series.py | 建集、检查、时间轴解析和本地克隆 |
 | scripts/desktop_ui.py、stage.py、studio.py | 复古桌面、窗口、输入、混音和成片 |
-| scripts/reference.py、sample.py | 提取本地音轨、截取参考音色、制作抽帧图 |
+| examples/long/ | 长版专用场景源码、字幕、对白、关键帧和配乐生成程序 |
 | assets/ | 可重用的声音样本、音效、图标和原创配乐片段 |
 | references/ | [轨道格式](references/timeline.md)、[配音](references/audio.md)、[第三集分析](references/episode-03.md) |
 

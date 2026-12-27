@@ -15,3 +15,9 @@ private/
 .DS_Store
 !examples/series/episodes/E003/精剪.mp4
 .ruff_cache/
+!assets/E003-fx.m4a
+/examples/long/takes/
+/examples/long/*.wav
+/examples/long/排音.json
+/examples/long/parts.txt
+/examples/long/检查*.jpg

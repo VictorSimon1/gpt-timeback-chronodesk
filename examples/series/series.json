@@ -3,5 +3,5 @@
   "protagonist":"陈默",
   "date":"2013-11-13 12:10:00",
   "model":"GPT-6.3 Astra",
-  "voices":{"我":"student","老师":"teacher"}
+  "voices":{"我":"student","老师":"teacher","周老师":"teacher","王老师":"wang"}
 }
