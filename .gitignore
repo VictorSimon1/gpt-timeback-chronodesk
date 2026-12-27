@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+out/
+*.mp4
+*.mp3
+*.part
+*.cookies
+build/
+private/
+*.raw
+*.m4a
+*.onnx
+*.safetensors
+*.th
+.DS_Store
+!examples/series/episodes/E003/精剪.mp4
+.ruff_cache/
