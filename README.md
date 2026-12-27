@@ -1,4 +1,4 @@
-# Screenlife · 桌面电影工坊
+# GPT TimeBack ChronoDesk · AI 穿越短剧视频制作 Skill
 
 用一个 Markdown 表格编排一集桌面电影。聊天、AI 回复、文件、鼠标、键盘、配乐和对白都用同一条秒级时间轴。可作为 Codex Skill 安装，也能只运行 Python 脚本。
 
@@ -8,11 +8,11 @@
 
 ## 跑通示例
 
-下载 [最新发布包](https://github.com/VictorSimon1/screenlife/releases/latest)，解压后进入 screenlife 目录，或直接克隆仓库。
+下载 [最新发布包](https://github.com/VictorSimon1/gpt-timeback-chronodesk/releases/latest)，解压后进入 gpt-timeback-chronodesk 目录，或直接克隆仓库。
 
 ```sh
-git clone https://github.com/VictorSimon1/screenlife.git
-cd screenlife
+git clone https://github.com/VictorSimon1/gpt-timeback-chronodesk.git
+cd gpt-timeback-chronodesk
 ```
 
 准备 Python 3.11+、FFmpeg（含 libx264、AAC）和 ffprobe。macOS 默认系统黑体。Linux 或 Windows 设置 CJK_FONT 指向支持中文的字体文件，字体合集用 FONT_INDEX 选择简体中文。Noto Sans CJK 常用索引 2。以下命令在仓库根目录运行。
@@ -30,7 +30,7 @@ python scripts/series.py render examples/series/episodes/E003
 
 ## 给新 Agent
 
-将含 SKILL.md 的整个目录放到 ~/.codex/skills/screenlife，遇到已有安装先备份；也可以直接让 Agent 阅读本目录的 SKILL.md。不要把安装目录当剧集目录。复制 [交接指令](HANDOFF.md) 即可开始。项目没有预写下一集。
+将含 SKILL.md 的整个目录放到 ~/.codex/skills/gpt-timeback-chronodesk，遇到已有安装先备份；也可以直接让 Agent 阅读本目录的 SKILL.md。不要把安装目录当剧集目录。复制 [交接指令](HANDOFF.md) 即可开始。项目没有预写下一集。
 
 ## 从剧本开始
 

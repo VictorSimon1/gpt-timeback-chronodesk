@@ -1,9 +1,9 @@
 ---
-name: screenlife
-description: 创作中文桌面电影、AI 穿越短剧及连续剧下一集。从上一集连续性、剧本或本地素材制作 Markdown 时间轴、电脑操作分镜、角色配音、音效、字幕和视频。
+name: gpt-timeback-chronodesk
+description: 制作 GPT 穿越视频、中文桌面电影、AI 短剧及连续剧下一集。从上一集连续性、剧本或本地素材制作 Markdown 时间轴、电脑操作分镜、角色配音、音效、字幕和视频。
 ---
 
-# Screenlife 桌面电影
+# GPT TimeBack ChronoDesk · AI 穿越短剧视频制作
 
 路径相对本 Skill。先看 [第三集示例](examples/series/episodes/E003/剧本.md)、[连续性记录](examples/series/episodes/E003/连续性.md) 和 [时间轴格式](references/timeline.md)。工作目录与安装目录分开。脚本负责渲染，剧情和剧本由当前 Agent 创作。
 

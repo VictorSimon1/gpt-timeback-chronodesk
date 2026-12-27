@@ -1,4 +1,4 @@
 interface:
-  display_name: "Screenlife 桌面电影工坊"
-  short_description: "按集编写中文桌面电影，制作角色配音、聊天、AI 窗口与成片"
-  default_prompt: "用 $screenlife 读取上一集剧本和连续性记录，独立创作下一集，交付可编辑工程和成片。"
+  display_name: "GPT TimeBack ChronoDesk · 穿越视频制作"
+  short_description: "从剧本到成片，制作 GPT 穿越短剧和桌面电影"
+  default_prompt: "用 $gpt-timeback-chronodesk 读取上一集剧本和连续性记录，独立创作下一集，交付可编辑工程和成片。"
