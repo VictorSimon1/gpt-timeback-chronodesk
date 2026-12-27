@@ -14,6 +14,18 @@
 
 三条参考声均为独立合成。续集从 [Agent 交接指令](HANDOFF.md) 开始，无需准备原视频。
 
+## 画面库
+
+下载后打开 [gallery/index.html](gallery/index.html)，切换系统、助手、场景，点击画面查看原图。把复制的字段合并到单集 episode.json 或全剧 series.json。默认使用 Windows 7 和 ChatGPT。若要指定模型名，显式填写 model。切换助手时移除旧的 model 可自动选用新名称。剧本文字和对白仍由作者决定。
+
+```json
+{"system":"xp","assistant":"claude","model":"Claude Sonnet"}
+```
+
+[4 套桌面](gallery/systems.jpg) · [12 种助手组合](gallery/assistants.jpg) · [8 种应用窗口](gallery/scenes.jpg)
+
+system 可选 xp、win7、win10、win11。assistant 可选 chatgpt、claude、gemini。配置作用于 Markdown 渲染器。已导出的影片和 examples/long 专用绘制脚本保持原样。界面为剧情用程序绘图。运行 python scripts/gallery.py 可重新绘制预览。
+
 ## 跑通示例
 
 下载 [最新发布包](https://github.com/VictorSimon1/gpt-timeback-chronodesk/releases/latest)，解压后进入 gpt-timeback-chronodesk 目录，或直接克隆仓库。

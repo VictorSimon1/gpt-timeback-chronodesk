@@ -1,5 +1,6 @@
 """Episode authoring from a Markdown timeline. All paths relative to project or episode."""
 
+from themes import APPS, resolve, task_x
 import argparse
 import hashlib
 import json
@@ -10,7 +11,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 T = ROOT / "templates"
-SCENES = ["回顾", "片名", "聊天", "文档", "网页", "AI", "来电", "桌面", "片尾", "图片"]
+SCENES = [
+    *APPS,
+    "回顾",
+    "片名",
+    "聊天",
+    "文档",
+    "网页",
+    "AI",
+    "来电",
+    "桌面",
+    "片尾",
+    "图片",
+]
 ACTS = ["发送", "消息", "回复", "附件", "重点", "草稿", "移动", "点击"]
 
 
@@ -57,8 +70,9 @@ def ref(root, role):
 def load(ep):
     root = ep.parent.parent
     cfg = read(root / "series.json")
-    if (ep / "episode.json").is_file():
-        cfg.update(read(ep / "episode.json"))
+    override = read(ep / "episode.json") if (ep / "episode.json").is_file() else {}
+    cfg.update(override)
+    resolve(cfg, override)
     from datetime import datetime
 
     datetime.fromisoformat(cfg["date"])
@@ -93,9 +107,7 @@ def load(ep):
                 raise ValueError(f"缺图片 {s}")
             shots.append({"at": t, "kind": k, "title": h, "body": s, "actions": []})
             if t:
-                events.append(
-                    (t, {"聊天": 154, "AI": 270, "网页": 95}.get(k, 348), 698, "click")
-                )
+                events.append((t, task_x(cfg["system"], k), 698, "click"))
         elif k == "对白":
             if not s or h not in cfg["voices"] or len(s) > 36:
                 raise ValueError(f"第{n}行角色未配置、空白或台词超过36字")
@@ -109,8 +121,8 @@ def load(ep):
                     raise ValueError(f"第{n}行坐标越界")
                 events.append((t, x, y, "click" if k == "点击" else ""))
                 continue
-            if mode not in ("聊天", "AI", "文档", "网页") or (
-                mode in ("文档", "网页") and k not in ("重点", "消息", "附件")
+            if mode not in ("聊天", "AI", "文档", "网页", *APPS) or (
+                mode in ("文档", "网页", *APPS) and k not in ("重点", "消息", "附件")
             ):
                 raise ValueError(f"第{n}行动作不适用")
             if not s or len(s) > 38:

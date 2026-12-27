@@ -5,9 +5,6 @@ import random
 from desktop_ui import desktop, folder, font, ink, label, white, window
 from PIL import ImageDraw
 
-bg = desktop()
-d = ImageDraw.Draw(bg)
-
 
 def text(d, x, y, s, n=21, c=ink, w=820, anchor="lm"):
     while n > 13 and font(n).getlength(s) > w:
@@ -34,16 +31,19 @@ def qqicon(d, x, y):
     d.rounded_rectangle((x + 1, y + 24, x + 46, y + 30), 3, "#e72726")
 
 
-qqicon(d, 28, 337)
-label(d, 53, 405, "腾讯QQ", 16, "white", "mm", 1)
-d.rectangle((32, 138, 72, 171), "#c8e4f4")
-d.line((42, 142, 48, 159, 64, 146), "#2475a4", 4)
-for y, n in [(456, "文件夹"), (551, "学习资料")]:
-    folder(d, 53, y, n)
-for j, c in enumerate(["#cc3634", "#285997", "#e5ab2d"]):
-    x = 326 + j * 60
-    d.rounded_rectangle((x, 683, x + 34, 715), 4, c)
-    text(d, x + 3, 699, ["PDF", " W", " 文"][j], 14, white)
+def decorate(d, system):
+    qqicon(d, 28, 337)
+
+    d.rectangle((32, 138, 72, 171), "#c8e4f4")
+    d.line((42, 142, 48, 159, 64, 146), "#2475a4", 4)
+    for y, n in [(456, "文件夹"), (537, "学习资料")]:
+        folder(d, 53, y, n)
+    if system != "win7":
+        return
+    for j, c in enumerate(["#cc3634", "#285997", "#e5ab2d"]):
+        x = 326 + j * 60
+        d.rounded_rectangle((x, 683, x + 34, 715), 4, c)
+        text(d, x + 3, 699, ["PDF", " W", " 文"][j], 14, white)
 
 
 def framewin(im, x, y, w, h, title):

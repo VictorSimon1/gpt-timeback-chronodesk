@@ -25,7 +25,10 @@ from desktop_ui import (
 )
 from PIL import Image, ImageDraw, ImageOps
 from series import musicfile, voicepath
-from stage import avatar, bg, fileline, framewin, text
+from stage import avatar, fileline, text
+from desktop_ui import desktop
+from themes import BOTS, APPS
+from skins import app, chrome, conversation
 
 
 @lru_cache(5)
@@ -38,11 +41,17 @@ def frame(ep, story, t, cues):
     sh = next(s for s in story["scenes"] if s["at"] <= t < s["end"])
     k, h, v = sh["kind"], sh["title"], sh["body"]
     cfg = story["series"]
-    im = bg.copy()
+    system, bot = cfg["system"], cfg["assistant"]
+    im = desktop(system, bot).copy()
+
+    def framewin(*args):
+        chrome(*args, system)
+
+    clock = "#182337" if system == "win11" else white
     d = ImageDraw.Draw(im, "RGBA")
     now = datetime.fromisoformat(cfg["date"]) + timedelta(seconds=t)
-    label(d, 1199, 689, now.strftime("%H:%M:%S"), 15, white, "mm")
-    label(d, 1199, 709, now.strftime("%Y/%m/%d"), 15, white, "mm")
+    label(d, 1199, 689, now.strftime("%H:%M:%S"), 15, clock, "mm")
+    label(d, 1199, 709, now.strftime("%Y/%m/%d"), 15, clock, "mm")
     if k in ("片名", "片尾", "回顾"):
         im = gradient(1280, 720, "#07111c", "#143954")
         d = ImageDraw.Draw(im, "RGBA")
@@ -93,15 +102,15 @@ def frame(ep, story, t, cues):
         ai = k == "AI"
         chat = k == "聊天"
         framewin(
-            im, 156, 47, 968, 562, "ChatGPT     –     " + cfg["model"] if ai else h
+            im,
+            156,
+            47,
+            968,
+            562,
+            BOTS[bot][0] + "     –     " + cfg["model"] if ai else h,
         )
-        if ai:
-            d.rectangle((164, 87, 1116, 601), "#1d1e20")
-            text(d, 207, 120, h, 21, white)
-            text(d, 882, 120, cfg["model"], 18, muted, 211)
-            d.rounded_rectangle((219, 482, 1061, 582), 20, "#2f3033")
-            text(d, 243, 555, "＋    使用工具", 16, muted)
-            button(d, 995, 547, "发送", 86, "#e2e6eb")
+        if ai or k in APPS:
+            pass
         elif chat:
             im.paste(gradient(951, 80, "#81cef1", "#e1f4ff"), (164, 87))
             avatar(d, 183, 103, h)
@@ -150,7 +159,13 @@ def frame(ep, story, t, cues):
                 if a["kind"] == "回复":
                     s = s[: int((t - a["at"]) * 13) + 1]
                 visible.append((a["kind"], s))
-        if chat or ai:
+        if ai:
+            conversation(im, bot, cfg["model"], h, visible, draft)
+        elif k in APPS:
+            app(im, k, h, visible)
+        if ai or k in APPS:
+            visible = []
+        if chat:
             text(
                 d,
                 242,
@@ -165,9 +180,6 @@ def frame(ep, story, t, cues):
             me = action == "发送"
             if action == "附件":
                 fileline(d, 240, y, s, ai)
-            elif ai and me:
-                d.rounded_rectangle((363, y - 26, 1044, y + 26), 16, "#383b3f")
-                text(d, 1017, y, s, 21, white, 620, "rm")
             else:
                 if chat:
                     text(

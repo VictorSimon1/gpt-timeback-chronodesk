@@ -86,38 +86,46 @@ def flag(d, x, y, size):
             d.line((xx, top, xx - size * 0.2, top + size - 3), color, 2)
 
 
-def desktop():
-    y, x = np.mgrid[:720, :1280]
-    bright = np.exp(-((x - 310) ** 2 / 230000 + (y - 562) ** 2 / 105000))
-    halo = np.exp(-((x - 690) ** 2 + (y - 308) ** 2) / 47000)
-    band = np.exp(-(((y - 665 + 0.3 * x + 0.00012 * x * x) / 55) ** 2))
-    pixels = np.stack(
-        [
-            4 + 96 * bright**3 + 86 * halo,
-            65 + 168 * bright + 118 * halo + 13 * band,
-            146 + 127 * bright + 96 * halo + 23 * band,
-        ],
-        axis=-1,
-    )
-    im = Image.fromarray(pixels.clip(0, 255).astype("uint8"))
-    d = ImageDraw.Draw(im, "RGBA")
-    for i in range(25):
-        d.arc(
-            (-670, -1050 + i * 3, 1180 + i * 14, 721 - i * 1.6),
-            4,
-            100,
-            (255, 255, 255, 24),
-            1,
+@lru_cache(12)
+def desktop(system="win7", bot="chatgpt"):
+    from skins import wallpaper, bar, badge, stamp
+    from themes import BOTS
+
+    if system == "win7":
+        y, x = np.mgrid[:720, :1280]
+        bright = np.exp(-((x - 310) ** 2 / 230000 + (y - 562) ** 2 / 105000))
+        halo = np.exp(-((x - 690) ** 2 + (y - 308) ** 2) / 47000)
+        band = np.exp(-(((y - 665 + 0.3 * x + 0.00012 * x * x) / 55) ** 2))
+        pixels = np.stack(
+            [
+                4 + 96 * bright**3 + 86 * halo,
+                65 + 168 * bright + 118 * halo + 13 * band,
+                146 + 127 * bright + 96 * halo + 23 * band,
+            ],
+            axis=-1,
         )
-        d.arc((-545, 602 + i * 1.6, 1325, 1366), 191, 337, (255, 255, 255, 31), 1)
-    for i in range(5):
-        d.arc((-580, -1200, 1400 + i * 7, 686), 14, 87, (255, 255, 255, 94), 2)
-    flag(d, 584, 249, 104)
-    for i in range(43):
-        a = 100 + i * 3
-        b = 680 - i * 3.5 + 17 * math.sin(i * 0.72)
-        d.ellipse((a, b, a + 4, b + 4), (255, 255, 255, 150))
-    for y, name in [(25, "计算机"), (130, "回收站"), (235, "浏览器"), (340, "校园通")]:
+        im = Image.fromarray(pixels.clip(0, 255).astype("uint8"))
+        d = ImageDraw.Draw(im, "RGBA")
+        for i in range(25):
+            d.arc(
+                (-670, -1050 + i * 3, 1180 + i * 14, 721 - i * 1.6),
+                4,
+                100,
+                (255, 255, 255, 24),
+                1,
+            )
+            d.arc((-545, 602 + i * 1.6, 1325, 1366), 191, 337, (255, 255, 255, 31), 1)
+        for i in range(5):
+            d.arc((-580, -1200, 1400 + i * 7, 686), 14, 87, (255, 255, 255, 94), 2)
+        flag(d, 584, 249, 104)
+        for i in range(43):
+            a = 100 + i * 3
+            b = 680 - i * 3.5 + 17 * math.sin(i * 0.72)
+            d.ellipse((a, b, a + 4, b + 4), (255, 255, 255, 150))
+    else:
+        im = wallpaper(system).copy()
+        d = ImageDraw.Draw(im, "RGBA")
+    for y, name in [(25, "计算机"), (130, "回收站"), (235, "浏览器"), (340, "腾讯QQ")]:
         if y == 25:
             d.rounded_rectangle((24, y, 80, y + 39), 3, "#e7f5ff", "#24324c", 2)
             im.paste(gradient(48, 29, "#86cfff", "#163665"), (28, y + 4))
@@ -140,11 +148,20 @@ def desktop():
             d.rounded_rectangle((34, y + 10, 70, y + 35), 10, "white")
             label(d, 52, y + 18, "…", 23, "#298bcc", "mm")
         label(d, 53, y + 65, name, 16, "white", "mm", 1)
-    icon = logo(54)
-    im.paste(icon, (115, 213), icon)
-    d.rectangle((113, 252, 128, 267), "white")
-    label(d, 120, 258, "↗", 14, "#1364a2", "mm")
-    label(d, 142, 282, "ChatGPT", 16, "white", "mm", 1)
+    d.rounded_rectangle(
+        (22, 600, 84, 658), 13, "#151619" if bot == "chatgpt" else "white"
+    )
+    icon = badge(bot, 48)
+    im.paste(icon, (29, 604), icon)
+    d.rectangle((22, 643, 37, 658), "white")
+    label(d, 29, 650, "↗", 14, "#1364a2", "mm")
+    label(d, 53, 668, BOTS[bot][0], 16, "white", "mm", 1)
+    from stage import decorate
+
+    decorate(d, system)
+    if system != "win7":
+        bar(im, system, bot)
+        return im
     im.paste(gradient(1280, 42, "#4587b9", "#093661"), (0, 678))
     d.line((0, 678, 1280, 678), "#95defc")
     d.ellipse((8, 677, 50, 719), "#0c5581", "#d1faff", 2)
@@ -156,14 +173,14 @@ def desktop():
         d.rectangle((x + 2, 681, x + 54, 695), (255, 255, 255, 44))
         if i == 3:
             d.rounded_rectangle((x + 12, 683, x + 44, 715), 7, "#16171b")
-            im.paste(logo(27), (x + 15, 685), logo(27))
+            stamp(im, bot, x + 15, 685, 27)
         else:
             d.ellipse(
                 (x + 13, 684, x + 44, 715),
                 ["#0c94ed", "#74a332", "#238ccc"][i],
                 "#effaff",
             )
-            label(d, x + 29, 698, ["e", "↓", "…"][i], 23, "white", "mm")
+            label(d, x + 29, 698, ["e", "…", "↓"][i], 23, "white", "mm")
     return im
 
 

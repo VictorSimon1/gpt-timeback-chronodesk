@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChronoDesk · 画面库</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:3vw;background:#10141c;color:#e7eff8;font:16px system-ui}header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:24px}select,button{border:1px solid #405063;padding:8px 13px;background:#1a2430;color:inherit;border-radius:8px;font:inherit;cursor:pointer}button.on,button:hover{color:#082a27;background:#81e6c5}img{width:100%;margin:20px 0;border-radius:10px}code{color:#8deaca}a{color:#b6d5ff}footer{justify-content:space-between}</style>
+<header><h1>ChronoDesk　画面库</h1><div><select id="sys" aria-label="系统"><option value="xp">Windows XP</option><option value="win7" selected>Windows 7</option><option value="win10">Windows 10</option><option value="win11">Windows 11</option></select> <select id="bot" aria-label="助手"><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini</option></select></div></header>
+<nav></nav><a id="link" target="_blank"><img alt="画面预览"></a>
+<footer><code></code><button id="copy">复制本集配置</button></footer>
+<script>
+const q=s=>document.querySelector(s),sys=q('#sys'),bot=q('#bot'),code=q('code')
+let mode='AI'
+for(const name of '桌面 AI 聊天 来电 文件夹 邮件 终端 表格 网页 文档'.split(' ')){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{mode=name;show()};q('nav').append(b)
+}
+function show(){
+ for(const b of document.querySelectorAll('nav button'))b.classList.toggle('on',b.textContent===mode)
+ q('img').src=q('#link').href=sys.value+'-'+bot.value+'-'+mode+'.jpg'
+ code.textContent=JSON.stringify({system:sys.value,assistant:bot.value})
+ q('#copy').textContent='复制本集配置'
+}
+q('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(code.textContent);q('#copy').textContent='已复制'}catch{window.getSelection().selectAllChildren(code)}}
+sys.onchange=bot.onchange=show;show()
+</script></html>

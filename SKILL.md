@@ -7,6 +7,8 @@ description: 制作 GPT 穿越视频、中文桌面电影、AI 短剧及连续�
 
 路径相对本 Skill。先查看 examples/long/frames 中的关键帧和 examples/long/镜头.txt，使用 assets/voices 内置三种合成音色和 assets/music 原创音乐。无需原视频。先看 [第三集示例](examples/series/episodes/E003/剧本.md)、[连续性记录](examples/series/episodes/E003/连续性.md) 和 [时间轴格式](references/timeline.md)。工作目录与安装目录分开。脚本负责渲染，剧情和剧本由当前 Agent 创作。
 
+先按剧情年代和用户要求选系统与助手，参考 gallery/ 和 README 的画面库。默认沿用系列设置。单集变化写入 episode.json，核对剧本、对白和模型名一致。
+
 1. 查找用户作品目录下的 series.json 和 episodes/E*/连续性.md。续集取所要求集号之前最近一集的已发生事实。首次运行无项目时，把 examples/series 复制到工作目录作为起点。若有本地完整版，优先用用户指定的剧集目录，读取 reference 中的说明和字幕。不要把未发送草稿、未验证证明和猜测当事实。不要覆盖已存在的集。
 2. 按用户要求定范围。只要求剧本时，写完剧本和连续性草案即停。要求制作时执行 `python scripts/series.py new 项目目录 集号 "片名"`，编辑新集的剧本.md。先写一句冲突、一个可点击的证据和最后一个选择，再排时间轴。片名从首行读取。不得照抄示例对白充当续集。
 3. 回顾只取与本集冲突相关的旧证据。用发出、未发送、文件打开、切窗或他人的反应传播信息。口播只补充观众无法直接看出的动机，聊天和图表需留阅读时间。数学道具核算符号和数值，标清虚构突破。需要新道具时用图片场景，或把可复用绘制函数加入 studio.py。

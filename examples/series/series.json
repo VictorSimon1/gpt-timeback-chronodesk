@@ -2,6 +2,6 @@
   "name":"如果未来的 AI 出现在 2013",
   "protagonist":"陈默",
   "date":"2013-11-13 12:10:00",
-  "model":"GPT-6.3 Astra",
+  "assistant":"chatgpt","system":"win7",
   "voices":{"我":"student","老师":"teacher","周老师":"teacher","王老师":"wang"}
 }
